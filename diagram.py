@@ -5,13 +5,13 @@ from diagrams import Diagram, Cluster, Edge
 from diagrams.aws.compute import ECS
 from diagrams.aws.network import APIGateway, ALB
 from diagrams.aws.database import Aurora
-from diagrams.generic.network import Internet
+from diagrams.aws.general import InternetGateway
 
 # Optional: Use a SaaS Auth0 icon if available (fallback to Internet icon).
 try:
     from diagrams.saas.identity import Auth0 as Auth0Icon
 except Exception:
-    Auth0Icon = Internet
+    Auth0Icon = InternetGateway
 
 # Configurable metadata
 ACCOUNT_NAME = "Golden Bridge"
@@ -34,7 +34,7 @@ with Diagram(
     show=False,
     direction="TB",
 ):
-    users = Internet("Users (Public Internet)")
+    users = InternetGateway("Users (Public Internet)")
 
     # External Identity Provider
     auth0 = Auth0Icon("Auth0 (External)")
